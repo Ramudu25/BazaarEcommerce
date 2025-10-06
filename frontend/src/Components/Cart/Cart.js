@@ -9,19 +9,28 @@ const Cart = () => {
     (acc, item) => acc + item.price * item.quantity,
     0
   );
+  function getCookie(name) {
+  const value = `; ${document.cookie}`;
+  const parts = value.split(`; ${name}=`);
+  if (parts.length === 2) return parts.pop().split(";").shift();
+}
+
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const token = localStorage.getItem("token"); // ✅ get token
-        if (!token) return; // user not logged in
-
+        let token = localStorage.getItem("token");
+        if (!token) token = getCookie("token");
+        if (!token) {
+          console.log("No token found, user not logged in");
+          return;
+        }
         const response = await axios.get("http://localhost:6664/cart", {
           headers: {
-            Authorization: `Bearer ${token}`, // ✅ send token in headers
+            Authorization: `Bearer ${token}`,
           },
         });
-
+        console.log("24", token);
         const responsedata = response.data;
         console.log("13", responsedata);
         setCart(responsedata);

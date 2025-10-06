@@ -142,8 +142,10 @@ const Navbar = () => {
               style={{ height: "60px", width: "60px", borderRadius: "50%" }}
               src={
                 user.profile_image
-                  ? `../../../../server/uploads/${user.name}/${user.profile_image}`
-                  : "/default-avatar.png"
+                  ? user.profile_image.startsWith("http")
+                    ? user.profile_image // social login URL
+                    : `/uploads/${user.name}/${user.profile_image}` // manual login from server
+                  : "/default-avatar.png" // fallback
               }
               alt="User"
             />

@@ -26,8 +26,7 @@ const JWT_SECRET = "jwt_secret_key";
 passport.use(
   new GoogleStrategy(
     {
-      clientID:
-        process.env.GOOGLE_CLIENT_ID,
+      clientID:process.env.GOOGLE_CLIENT_ID,
       clientSecret:process.env.GOOGLE_CLIENT_SECERT,
       callbackURL: "http://localhost:6664/auth/google/callback",
     },
@@ -68,8 +67,8 @@ passport.use(
 passport.use(
   new GitHubStrategy(
     {
-      clientID: "Ov23liLEKoMDAxHy2lYB",
-      clientSecret: "b6e11177514b7af6361f2a419aea30e20321feef",
+      clientID: process.env.GITHUB_ID,
+      clientSecret: process.env.GITHUB_SECERT,
       callbackURL: "/auth/github/callback",
       scope: ["user:email"],
     },
@@ -195,6 +194,26 @@ Route.post("/login", async (req, res) => {
   }
 });
 
+// const authenticate = (req, res, next) => {
+//   let token = null;
+
+//   const authHeader = req.headers["authorization"];
+//   if (authHeader) {
+//     token = authHeader.split(" ")[1];
+//   } else if (req.cookies && req.cookies.token) {
+//     token = req.cookies.token;
+//   }
+
+//   if (!token) return res.status(401).send({ error: "Access denied" });
+
+//   try {
+//     const decoded = jwt.verify(token, JWT_SECRET);
+//     req.user = decoded;
+//     next();
+//   } catch (err) {
+//     return res.status(403).send({ error: "Invalid token" });
+//   }
+// };
 const authenticate = (req, res, next) => {
   let token = null;
 
@@ -209,7 +228,7 @@ const authenticate = (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, JWT_SECRET);
-    req.user = decoded;
+    req.user = decoded; // ✅ user info now available in all protected routes
     next();
   } catch (err) {
     return res.status(403).send({ error: "Invalid token" });
@@ -218,10 +237,11 @@ const authenticate = (req, res, next) => {
 
 Route.get("/token", authenticate, async (req, res) => {
   // console.log("220",req.user)
+  let userid=req.user.id;
 
   try {
     const userquery = `SELECT * FROM users WHERE id=?`;
-    const result = await db.query(userquery, [req.user.id]);
+    const result = await db.query(userquery, [userid]);
     console.log("225", result[0]);
     res.send(result);
   } catch (err) {
@@ -406,10 +426,11 @@ Route.post("/reviews", async (req, res) => {
   }
 });
 
-Route.post("/cart", authenticate, async (req, res) => {
+Route.post("/cart", authenticate, async (req, res) => { 
+  console.log("430",req.user.id)
   try {
     const { table_name, product_id, quantity } = req.body;
-    const user_id = req.user.user_id; // 👈 comes from JWT
+    const user_id = req.user.id; // 👈 comes from JWT
 
     const cartquery = `SELECT * FROM cart WHERE user_id=? AND table_name=? AND product_id=?`;
     const [result] = await db.query(cartquery, [
@@ -417,6 +438,7 @@ Route.post("/cart", authenticate, async (req, res) => {
       table_name,
       product_id,
     ]);
+    console.log("440",result)
 
     if (result.length > 0) {
       // update existing product
@@ -440,12 +462,13 @@ Route.post("/cart", authenticate, async (req, res) => {
 });
 
 Route.get("/cart", authenticate, async (req, res) => {
+  console.log("463",req.user)
   try {
-    const user_id = req.user.user_id; // 👈 from JWT
+    const user_id = req.user.id; // 👈 from JWT
     const [cartRows] = await db.query("SELECT * FROM cart WHERE user_id=?", [
       user_id,
     ]);
-
+console.log("471",cartRows)
     if (!cartRows.length) return res.json([]);
 
     const results = await Promise.all(
@@ -470,10 +493,12 @@ Route.get("/cart", authenticate, async (req, res) => {
         }
 
         const [rows] = await db.query(query, [item.product_id]);
+        console.log("496",rows)
         return { ...item, ...(rows[0] || {}) };
       })
     );
 
+    console.log("501",results)
     res.json(results);
   } catch (err) {
     console.error(err);
