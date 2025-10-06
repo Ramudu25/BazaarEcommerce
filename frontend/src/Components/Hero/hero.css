@@ -1,0 +1,11 @@
+.hero_container{
+    padding: 10px;
+    display: flex;
+    border: 1px solid black;
+}
+.sidebar{
+    width: 20%;
+}
+.mainbar{
+    width: 80%;
+}

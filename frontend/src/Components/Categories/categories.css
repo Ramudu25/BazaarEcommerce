@@ -1,0 +1,57 @@
+/* Container: horizontal row */
+.category-strip {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 12px 0;
+  background: #fff;
+  border-bottom: 1px solid #eaeaea;
+  overflow-x: auto;
+}
+
+/* Each category */
+.category-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  min-width: 100px; /* consistent spacing */
+}
+
+/* Square icon background */
+.icon-box {
+  width: 80px;
+  height: 80px;
+  background: #f2efff; /* soft purple like Flipkart */
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* Image inside */
+.icon-box img {
+  max-width: 60%;
+  max-height: 60%;
+  object-fit: contain;
+}
+
+/* Label below image */
+.cat-label {
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+  color: #111;
+  margin: 0;
+}
+
+
+
+
+@media (max-width:768px) {
+  .category-strip{
+    overflow-x: auto;
+  }
+  
+}

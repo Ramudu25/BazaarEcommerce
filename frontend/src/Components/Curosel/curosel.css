@@ -1,0 +1,39 @@
+.carousel_container {
+  height: 200px;
+  margin: 5px 10px;
+  /* border: 1px solid red; */
+}
+/* @media (max-width: 1024px) {
+  .carousel_container {
+    height: 150px;
+    padding: 0;
+  }
+} */
+@media (max-width: 1024px) {
+  .carousel_container {
+    height: 150px;
+    padding: 0;
+    /* border: 1px solid red; */
+  }
+  .carousel-inner {
+    height: 150px;
+  }
+  .carousel-item img {
+    height: 150px;
+    object-fit: cover;
+  }
+}
+@media (max-width: 468px) {
+  .carousel_container {
+    height: 100px;
+    padding: 0;
+    /* border: 1px solid red; */
+  }
+  .carousel-inner {
+    height: 100px;
+  }
+  .carousel-item img {
+    height: 100px;
+    object-fit: cover;
+  }
+}

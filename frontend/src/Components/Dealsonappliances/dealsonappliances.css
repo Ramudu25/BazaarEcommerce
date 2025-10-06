@@ -1,0 +1,13 @@
+.discount{
+    color: green !important;
+    font-size: 16px;
+    font-weight: 700;
+}
+.oldprice{
+    color: #e53935;
+    text-decoration: line-through;
+}
+.deals_container{
+    margin-top: 30px;
+    
+}

@@ -1,0 +1,50 @@
+.homedealscontainer{
+    display: flex;
+    width: 98%;
+    flex-wrap: nowrap;
+    /* overflow-x: auto; */
+    margin:30px 10px;
+    overflow: hidden;
+    /* border: 1px solid red; */
+    scrollbar-width: thin;
+  scroll-behavior: smooth;
+}
+.homedealimages{
+    height: 70%;
+    width: 100%;
+    object-fit: contain;
+}
+.cardsforhome{
+    height: 300px;
+    width: 230px;
+    padding: 5px;
+    /* border: 1px solid red; */
+    flex: 0 0 auto;
+}
+.textmiddle{
+    text-align: center;
+    margin: 0;
+}
+
+.homedealsbuttonscont{
+    display: flex;
+    align-items: center;
+    margin: 10px;
+}
+
+.leftarrow,.rightarrow{
+    padding: 15px 8px;
+    outline: none;
+    border: none;
+    transition: all ease-in-out 0.5s;
+}
+.leftarrow:hover{
+    scale: 1.2;
+}
+.rightarrow:hover{
+    scale: 1.2;
+}
+.bi-chevron{
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
