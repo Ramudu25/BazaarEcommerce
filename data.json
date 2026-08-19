@@ -1,0 +1,35 @@
+{
+  "users": [
+    { "id": 4, "name": "arjun", "email": "arjun@gmail.com", "password": "$2b$10$6a3FobgHtyBp4vYEfW2cpubCJQsDfJ3.nLFv1NitarKio04XRM3KS", "profile_image": "IMG_5042.JPG" },
+    { "id": 5, "name": "srikanth", "email": "srikanth@gmail.com", "password": "$2b$10$lbBBLWtCEvgyUvW/3aMCO.tu/r6SP2OBD58UMnYZNQRxndxpV/vMq", "profile_image": "IMG_4174.JPG" },
+    { "id": 19, "name": "K Ramudu", "email": "ramudukurva216@gmail.com", "password": null, "profile_image": "https://avatars.githubusercontent.com/u/161846837?v=4" }
+  ],
+  "categories": [
+    { "category_id": 1, "name": "Fruits & Vegetables" },
+    { "category_id": 2, "name": "Dairy & Eggs" },
+    { "category_id": 3, "name": "Bakery & Biscuits" },
+    { "category_id": 4, "name": "Snacks & Beverages" }
+  ],
+  "products": [
+    { "product_id": 1, "product_name": "iPhone 16 Pro", "price": 72999.00, "image_url": "https://m.media-amazon.com/images/I/81fxjeu8fdL._SL1500_.jpg", "category_id": 1, "is_top_deal": 1 },
+    { "product_id": 2, "product_name": "Samsung Galaxy S24", "price": 64999.00, "image_url": "https://m.media-amazon.com/images/I/717Q2swzhBL._UF894,1000_QL80_.jpg", "category_id": 1, "is_top_deal": 1 },
+    { "product_id": 11, "product_name": "Fresh Apples (1kg)", "price": 120.00, "image_url": "https://images.unsplash.com/photo-1568702846914-96b305d2aaeb?w=400", "category_id": 1, "is_top_deal": 1 },
+    { "product_id": 16, "product_name": "Amul Milk (1L)", "price": 55.00, "image_url": "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=400", "category_id": 2, "is_top_deal": 1 }
+  ],
+  "appliance_deals": [
+    { "deal_id": 1, "product_id": 1, "category_id": 1, "deal_price": 8999.00, "deal_description": "Special discount on Refrigerator - 20% OFF", "image_url": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtLq5BPhlapVFjoGOOhy1UuQBX-Iodufrbmw&s" },
+    { "deal_id": 2, "product_id": 2, "category_id": 1, "deal_price": 4999.00, "deal_description": "Microwave Oven Deal - Limited Time Offer", "image_url": "https://m.media-amazon.com/images/I/81ZZF3WLAXL._UF1000,1000_QL80_.jpg" }
+  ],
+  "home_deals": [
+    { "deal_id": 1, "title": "Wall Clock", "price": 799.00, "image_url": "https://rukminim2.flixcart.com/image/240/240/xif0q/wall-clock/e/n/d/wall-clock-for-home-decore-28-wallclock-1-ga-analog-gulabi-art-original-imah2xxdydfj9suz.jpeg?q=60" },
+    { "deal_id": 2, "title": "Memory Pillow", "price": 1299.00, "image_url": "https://rukminim2.flixcart.com/image/240/240/xif0q/pillow/u/a/m/12-king-memory-pillow-white-diamond-02-2-na-king-memory-pillow-original-imagzg53ffhv96gc.jpeg?q=60" }
+  ],
+  "reviews": [
+    { "review_id": 1, "table_name": "home_deals", "product_id": 2, "rating": 5, "comment": "nice product" },
+    { "review_id": 3, "table_name": "products", "product_id": 2, "rating": 5, "comment": "best mobile" }
+  ],
+  "cart": [
+    { "cart_id": 139, "user_id": 19, "table_name": "products", "product_id": 7, "quantity": 1 },
+    { "cart_id": 140, "user_id": 19, "table_name": "products", "product_id": 11, "quantity": 1 }
+  ]
+}
